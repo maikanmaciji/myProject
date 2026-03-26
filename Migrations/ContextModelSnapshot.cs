@@ -39,9 +39,51 @@ namespace myProject.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SerialNumberId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Items");
+                });
+
+            modelBuilder.Entity("myProject.Models.SerialNumber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId")
+                        .IsUnique();
+
+                    b.ToTable("SerialNumber");
+                });
+
+            modelBuilder.Entity("myProject.Models.SerialNumber", b =>
+                {
+                    b.HasOne("myProject.Models.Item", "Item")
+                        .WithOne("SerialNumber")
+                        .HasForeignKey("myProject.Models.SerialNumber", "ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+                });
+
+            modelBuilder.Entity("myProject.Models.Item", b =>
+                {
+                    b.Navigation("SerialNumber");
                 });
 #pragma warning restore 612, 618
         }
