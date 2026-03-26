@@ -1,0 +1,24 @@
+@model myProject.Models.Item
+
+
+@{
+    ViewData["Title"] = "Create";
+
+
+}
+<h3>Create an Item </h3>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" class="form-control" asp-for="Name" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Price">Price</label>
+        <input type="number" class="form-control" asp-for="Price" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Quantity">Quantity</label>
+        <input type="number" class="form-control" asp-for="Quantity" />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

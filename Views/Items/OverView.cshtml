@@ -1,0 +1,22 @@
+
+
+@{
+    var items = new List<string>{
+        "Item1",
+        "Item2",
+        "Item3"
+    };
+}
+
+<ul>
+    @foreach(var item in items)
+    {
+        <li>@item</li>
+    }   
+</ul>
+
+
+
+<p>The item name is @Model.Name </p>
+<p>The item price is @Model.Price </p>
+<p>The item quantity is @Model.Quantity </p>
